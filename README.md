@@ -1,24 +1,14 @@
-# 🎵 Vinyl Finder
+# Vinyl Finder
 
 Une application Next.js pour rechercher des vinyles sur Discogs et sauvegarder vos favoris.
 
-## 🚀 Fonctionnalités
-
-- **Recherche avancée** : Cherchez des vinyles, artistes ou labels via l'API Discogs
-- **Pagination complète** : Naviguez à travers tous les résultats avec une interface intuitive
-- **Résultats détaillés** : Affichez les pochettes, noms, années, genres, et plus
-- **Page détail complète** : Consultez la tracklist complète et les informations de pressage
-- **Authentification** : Création de compte et connexion avec email/mot de passe
-- **Système de favoris** : Sauvegardez vos vinyles préférés (par utilisateur)
-- **Interface moderne** : Design responsive avec Tailwind CSS et mode sombre
-
-## 📋 Prérequis
+## Prérequis
 
 - Node.js 18+ 
 - PostgreSQL (ou tout autre base de données compatible avec Prisma)
 - Compte Discogs (optionnel mais recommandé pour obtenir un token API)
 
-## 🛠️ Installation
+## Installation
 
 1. **Cloner le projet**
 ```bash
@@ -71,7 +61,7 @@ npm run dev
 
 Ouvrez [http://localhost:3000](http://localhost:3000) dans votre navigateur.
 
-## 🎯 Utilisation
+## Utilisation
 
 ### 1. Créer un compte
 
@@ -87,10 +77,9 @@ Ouvrez [http://localhost:3000](http://localhost:3000) dans votre navigateur.
 
 ### 3. Rechercher des vinyles
 
-1. Sur la page d'accueil, entrez un nom d'artiste, d'album ou de label
-2. Sélectionnez le type de recherche (Vinyles, Artistes ou Labels)
-3. Cliquez sur "Rechercher"
-4. Parcourez les résultats avec les pochettes et informations
+1. Sur la page d'accueil, entrez un nom d'album
+2. Cliquez sur "Rechercher"
+3. Parcourez les résultats avec les pochettes et informations
 
 ### 4. Voir les détails
 
@@ -105,7 +94,7 @@ Ouvrez [http://localhost:3000](http://localhost:3000) dans votre navigateur.
 3. Survolez un vinyle et cliquez sur ✕ pour le retirer
 4. Vos favoris sont isolés - d'autres utilisateurs ne peuvent pas les voir
 
-## 🔧 Scripts disponibles
+## Scripts disponibles
 
 - `npm run dev` - Démarre le serveur de développement
 - `npm run build` - Compile l'application pour la production
@@ -113,23 +102,7 @@ Ouvrez [http://localhost:3000](http://localhost:3000) dans votre navigateur.
 - `npm run lint` - Vérifie le code avec Biome
 - `npm run format` - Formate le code avec Biome
 
-## 🗄️ Base de données
-
-Le projet utilise Prisma avec PostgreSQL. Le modèle `Vinyl` stocke :
-- ID Discogs unique
-- Titre, artiste, année
-- Genre, style, pays
-- Image de couverture
-- Label, format
-- Tracklist complète (JSON)
-- Notes
-
-Pour voir vos données en mode visuel :
-```bash
-npx prisma studio
-```
-
-## 🌐 API Discogs
+## API Discogs
 
 L'application utilise l'API publique de Discogs avec authentification OAuth. Sans authentification, vous êtes limité à 25 requêtes par minute. Avec une clé API, vous pouvez faire jusqu'à 60 requêtes par minute.
 
@@ -148,6 +121,6 @@ DISCOGS_API_SECRET="votre_consumer_secret"
 
 Documentation complète : https://www.discogs.com/developers
 
-## 📧 Contact
+## Contact
 
 Quentin Beaufort - YNOV M2 2025/2026 - quentin.beaufort@ynov.com

@@ -1,16 +1,16 @@
 "use client";
 
-import { useSession, signOut } from "next-auth/react";
-import Link from "next/link";
-import { usePathname } from "next/navigation";
 import {
-  MagnifyingGlassIcon,
-  HeartIcon,
-  UserCircleIcon,
   ArrowRightOnRectangleIcon,
+  HeartIcon,
+  MagnifyingGlassIcon,
   MusicalNoteIcon,
+  UserCircleIcon,
 } from "@heroicons/react/24/outline";
 import { HeartIcon as HeartIconSolid } from "@heroicons/react/24/solid";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { signOut, useSession } from "next-auth/react";
 
 export default function Navigation() {
   const { data: session, status } = useSession();
@@ -79,6 +79,7 @@ export default function Navigation() {
                     </span>
                   </div>
                   <button
+                    type="button"
                     onClick={() => signOut({ callbackUrl: "/login" })}
                     className="flex items-center gap-2 px-4 py-2 rounded-lg bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-800 dark:to-gray-700 hover:from-gray-200 hover:to-gray-300 dark:hover:from-gray-700 dark:hover:to-gray-600 transition-all font-medium shadow-sm"
                   >

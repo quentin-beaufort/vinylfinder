@@ -1,19 +1,19 @@
-import { auth } from "@/lib/auth";
-import { getVinylDetailsAction, checkIsFavoriteAction } from "@/lib/actions";
+import {
+  ArrowLeftIcon,
+  CalendarIcon,
+  CircleStackIcon,
+  DocumentTextIcon,
+  GlobeAltIcon,
+  MusicalNoteIcon,
+  TagIcon,
+  XCircleIcon,
+} from "@heroicons/react/24/outline";
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { FavoriteButton } from "@/components/FavoriteButton";
-import type { Metadata } from "next";
-import {
-  ArrowLeftIcon,
-  MusicalNoteIcon,
-  CalendarIcon,
-  GlobeAltIcon,
-  XCircleIcon,
-  TagIcon,
-  CircleStackIcon,
-  DocumentTextIcon,
-} from "@heroicons/react/24/outline";
+import { checkIsFavoriteAction, getVinylDetailsAction } from "@/lib/actions";
+import { auth } from "@/lib/auth";
 
 // Générer les metadata dynamiques pour le SEO
 export async function generateMetadata({
@@ -248,9 +248,9 @@ export default async function VinylDetailPage({
                   Label
                 </h2>
                 <div className="space-y-2">
-                  {vinyl.labels.map((label, index) => (
+                  {vinyl.labels.map((label) => (
                     <div
-                      key={index}
+                      key={`${label.name}-${label.catno}`}
                       className="flex justify-between py-2 border-b border-gray-100 dark:border-gray-700 last:border-0"
                     >
                       <span className="font-medium">{label.name}</span>
@@ -273,8 +273,8 @@ export default async function VinylDetailPage({
                   Format
                 </h2>
                 <div className="space-y-3">
-                  {vinyl.formats.map((format, index) => (
-                    <div key={index} className="py-2">
+                  {vinyl.formats.map((format) => (
+                    <div key={`${format.name}-${format.qty}`} className="py-2">
                       <p className="font-semibold">
                         {format.qty} × {format.name}
                       </p>
@@ -299,9 +299,9 @@ export default async function VinylDetailPage({
                   Tracklist
                 </h2>
                 <div className="space-y-1">
-                  {vinyl.tracklist.map((track, index) => (
+                  {vinyl.tracklist.map((track) => (
                     <div
-                      key={index}
+                      key={`${track.position}-${track.title}`}
                       className="flex justify-between py-2 px-3 rounded-lg hover:bg-gray-50 dark:hover:bg-gray-700/50 transition-colors"
                     >
                       <div className="flex gap-3 flex-1 min-w-0">

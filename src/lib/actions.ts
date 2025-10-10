@@ -1,9 +1,9 @@
 "use server";
 
+import { revalidatePath } from "next/cache";
 import { auth } from "@/lib/auth";
 import prisma from "@/lib/db";
-import { searchDiscogs, getDiscogsRelease } from "@/lib/discogs";
-import { revalidatePath } from "next/cache";
+import { getDiscogsRelease, searchDiscogs } from "@/lib/discogs";
 
 /**
  * Recherche des vinyles, artistes ou labels sur Discogs

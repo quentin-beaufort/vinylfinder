@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from "react";
+import { useCallback, useEffect, useState } from "react";
 import type { DiscogsReleaseDetails } from "@/types/discogs";
 
 export function useFavorite(vinylId: string) {

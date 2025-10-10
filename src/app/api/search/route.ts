@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from "next/server";
+import { type NextRequest, NextResponse } from "next/server";
 import { searchDiscogs } from "@/lib/discogs";
 
 export async function GET(request: NextRequest) {
@@ -22,7 +22,7 @@ export async function GET(request: NextRequest) {
     const data = await searchDiscogs(
       query,
       type || "release",
-      page ? parseInt(page) : 1,
+      page ? parseInt(page, 10) : 1,
     );
 
     return NextResponse.json(data);

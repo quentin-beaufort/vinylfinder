@@ -1,16 +1,16 @@
-import { auth } from "@/lib/auth";
-import { getFavoritesAction } from "@/lib/actions";
-import { redirect } from "next/navigation";
-import Image from "next/image";
-import Link from "next/link";
-import type { Metadata } from "next";
 import {
+  CalendarIcon,
   HeartIcon,
   MusicalNoteIcon,
-  CalendarIcon,
   XCircleIcon,
 } from "@heroicons/react/24/outline";
+import type { Metadata } from "next";
+import Image from "next/image";
+import Link from "next/link";
+import { redirect } from "next/navigation";
 import { RemoveFavoriteButton } from "@/components/RemoveFavoriteButton";
+import { getFavoritesAction } from "@/lib/actions";
+import { auth } from "@/lib/auth";
 
 export const metadata: Metadata = {
   title: "Mes Favoris",

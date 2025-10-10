@@ -1,5 +1,5 @@
-import { useRouter } from "next/navigation";
 import { XCircleIcon } from "@heroicons/react/24/outline";
+import { useRouter } from "next/navigation";
 
 export interface ErrorMessageProps {
   title?: string;
@@ -28,6 +28,7 @@ export default function ErrorMessage({
       <div className="flex gap-4">
         {onRetry && (
           <button
+            type="button"
             onClick={onRetry}
             className="px-6 py-3 bg-[#c96442] text-white rounded-lg hover:bg-[#b55736] transition-colors font-medium"
           >
@@ -36,6 +37,7 @@ export default function ErrorMessage({
         )}
         {showBackButton && (
           <button
+            type="button"
             onClick={() => router.back()}
             className="px-6 py-3 bg-gray-600 text-white rounded-lg hover:bg-gray-700 transition-colors font-medium"
           >

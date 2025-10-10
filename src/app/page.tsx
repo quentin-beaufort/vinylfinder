@@ -1,22 +1,20 @@
 "use client";
 
-import { useState, useCallback } from "react";
-import Image from "next/image";
-import Link from "next/link";
-import NotFound from "@/components/NotFound";
 import {
-  MagnifyingGlassIcon,
-  MusicalNoteIcon,
   CalendarIcon,
-  GlobeAltIcon,
-  ChevronLeftIcon,
-  ChevronRightIcon,
   ChevronDoubleLeftIcon,
   ChevronDoubleRightIcon,
+  ChevronLeftIcon,
+  ChevronRightIcon,
   ExclamationCircleIcon,
-  UserGroupIcon,
-  TagIcon,
+  GlobeAltIcon,
+  MagnifyingGlassIcon,
+  MusicalNoteIcon,
 } from "@heroicons/react/24/outline";
+import Image from "next/image";
+import Link from "next/link";
+import { useCallback, useState } from "react";
+import NotFound from "@/components/NotFound";
 import type { DiscogsSearchResult } from "@/types/discogs";
 
 interface PaginationInfo {
@@ -28,15 +26,13 @@ interface PaginationInfo {
 
 export default function Home() {
   const [query, setQuery] = useState("");
-  const [searchType, setSearchType] = useState<"release" | "artist" | "label">(
-    "release",
-  );
   const [results, setResults] = useState<DiscogsSearchResult[]>([]);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [hasSearched, setHasSearched] = useState(false);
   const [currentPage, setCurrentPage] = useState(1);
   const [pagination, setPagination] = useState<PaginationInfo | null>(null);
+  const [loadingVinylId, setLoadingVinylId] = useState<number | null>(null);
 
   const handleSearch = useCallback(
     async (e?: React.FormEvent, page = 1) => {
@@ -49,7 +45,7 @@ export default function Home() {
 
       try {
         const response = await fetch(
-          `/api/search?q=${encodeURIComponent(query)}&type=${searchType}&page=${page}`,
+          `/api/search?q=${encodeURIComponent(query)}&type=release&page=${page}`,
         );
 
         if (!response.ok) {
@@ -70,7 +66,7 @@ export default function Home() {
         setLoading(false);
       }
     },
-    [query, searchType],
+    [query],
   );
 
   return (
@@ -85,8 +81,7 @@ export default function Home() {
             Vinyl Finder
           </h1>
           <p className="text-lg text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            Découvrez et explorez des millions de vinyles, artistes et labels
-            depuis Discogs
+            Découvrez et explorez des millions de vinyles depuis Discogs
           </p>
         </div>
 
@@ -101,7 +96,7 @@ export default function Home() {
                 type="text"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                placeholder="Rechercher un vinyle, artiste ou label..."
+                placeholder="Rechercher un vinyle..."
                 className="w-full pl-12 pr-4 py-4 rounded-xl border-2 border-gray-200 dark:border-gray-700 bg-white dark:bg-gray-800 text-lg focus:outline-none focus:ring-2 focus:ring-[#c96442] focus:border-transparent transition-all shadow-sm hover:shadow-md"
               />
               <button
@@ -116,6 +111,8 @@ export default function Home() {
                       xmlns="http://www.w3.org/2000/svg"
                       fill="none"
                       viewBox="0 0 24 24"
+                      role="status"
+                      aria-label="Recherche en cours"
                     >
                       <circle
                         className="opacity-25"
@@ -124,12 +121,12 @@ export default function Home() {
                         r="10"
                         stroke="currentColor"
                         strokeWidth="4"
-                      ></circle>
+                      />
                       <path
                         className="opacity-75"
                         fill="currentColor"
                         d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
-                      ></path>
+                      />
                     </svg>
                     Recherche...
                   </span>
@@ -137,33 +134,6 @@ export default function Home() {
                   "Rechercher"
                 )}
               </button>
-            </div>
-
-            {/* Filtres de type */}
-            <div className="flex gap-3 justify-center flex-wrap">
-              {(["release", "artist", "label"] as const).map((type) => (
-                <button
-                  key={type}
-                  type="button"
-                  onClick={() => setSearchType(type)}
-                  className={`px-6 py-2.5 rounded-full text-sm font-semibold transition-all transform hover:scale-105 flex items-center gap-2 ${
-                    searchType === type
-                      ? "bg-gradient-to-r from-[#c96442] to-[#D27C60] text-white shadow-lg"
-                      : "bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 border-2 border-gray-200 dark:border-gray-700 hover:border-[#D27C60] dark:hover:border-[#D27C60]"
-                  }`}
-                >
-                  {type === "release" && (
-                    <MusicalNoteIcon className="w-5 h-5" />
-                  )}
-                  {type === "artist" && <UserGroupIcon className="w-5 h-5" />}
-                  {type === "label" && <TagIcon className="w-5 h-5" />}
-                  {type === "release"
-                    ? "Vinyles"
-                    : type === "artist"
-                      ? "Artistes"
-                      : "Labels"}
-                </button>
-              ))}
             </div>
           </div>
         </form>
@@ -212,7 +182,7 @@ export default function Home() {
             {results.length === 0 ? (
               <NotFound
                 title="Aucun résultat trouvé"
-                message={`Aucun ${searchType === "release" ? "vinyle" : searchType === "artist" ? "artiste" : "label"} trouvé pour "${query}".`}
+                message={`Aucun vinyle trouvé pour "${query}".`}
                 showBackButton={false}
                 showSearchButton={false}
                 icon="search"
@@ -233,10 +203,36 @@ export default function Home() {
                       <Link
                         key={result.id}
                         href={`/vinyl/${result.id}`}
+                        onClick={() => setLoadingVinylId(result.id)}
                         className="group block bg-white dark:bg-gray-800 rounded-xl overflow-hidden shadow-md hover:shadow-2xl transition-all duration-300 transform hover:-translate-y-1 border border-gray-200 dark:border-gray-700"
                       >
                         <div className="aspect-square relative bg-gradient-to-br from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-800">
-                          {hasValidImage ? (
+                          {loadingVinylId === result.id ? (
+                            <div className="w-full h-full flex items-center justify-center">
+                              <svg
+                                className="animate-spin h-12 w-12 text-[#c96442]"
+                                xmlns="http://www.w3.org/2000/svg"
+                                fill="none"
+                                viewBox="0 0 24 24"
+                                role="status"
+                                aria-label="Chargement en cours"
+                              >
+                                <circle
+                                  className="opacity-25"
+                                  cx="12"
+                                  cy="12"
+                                  r="10"
+                                  stroke="currentColor"
+                                  strokeWidth="4"
+                                />
+                                <path
+                                  className="opacity-75"
+                                  fill="currentColor"
+                                  d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
+                                />
+                              </svg>
+                            </div>
+                          ) : hasValidImage ? (
                             <Image
                               src={result.cover_image || result.thumb}
                               alt={result.title}
@@ -292,6 +288,7 @@ export default function Home() {
                     <div className="flex justify-center items-center gap-2 flex-wrap">
                       {/* Bouton Première page */}
                       <button
+                        type="button"
                         onClick={() => handleSearch(undefined, 1)}
                         disabled={currentPage === 1 || loading}
                         className="p-2.5 rounded-lg bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-600 hover:from-gray-200 hover:to-gray-300 dark:hover:from-gray-600 dark:hover:to-gray-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm hover:shadow-md"
@@ -302,6 +299,7 @@ export default function Home() {
 
                       {/* Bouton Page précédente */}
                       <button
+                        type="button"
                         onClick={() => handleSearch(undefined, currentPage - 1)}
                         disabled={currentPage === 1 || loading}
                         className="px-4 py-2.5 rounded-lg bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-600 hover:from-gray-200 hover:to-gray-300 dark:hover:from-gray-600 dark:hover:to-gray-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm hover:shadow-md flex items-center gap-2 font-medium"
@@ -319,7 +317,7 @@ export default function Home() {
                             1,
                             currentPage - Math.floor(maxVisible / 2),
                           );
-                          let endPage = Math.min(
+                          const endPage = Math.min(
                             pagination.pages,
                             startPage + maxVisible - 1,
                           );
@@ -331,6 +329,7 @@ export default function Home() {
                           if (startPage > 1) {
                             pages.push(
                               <button
+                                type="button"
                                 key={1}
                                 onClick={() => handleSearch(undefined, 1)}
                                 className="px-4 py-2 rounded-lg bg-white dark:bg-gray-700 hover:bg-gray-100 dark:hover:bg-gray-600 border border-gray-200 dark:border-gray-600 transition-all shadow-sm font-medium"
@@ -353,6 +352,7 @@ export default function Home() {
                           for (let i = startPage; i <= endPage; i++) {
                             pages.push(
                               <button
+                                type="button"
                                 key={i}
                                 onClick={() => handleSearch(undefined, i)}
                                 disabled={i === currentPage || loading}
@@ -380,6 +380,7 @@ export default function Home() {
                             }
                             pages.push(
                               <button
+                                type="button"
                                 key={pagination.pages}
                                 onClick={() =>
                                   handleSearch(undefined, pagination.pages)
@@ -397,6 +398,7 @@ export default function Home() {
 
                       {/* Bouton Page suivante */}
                       <button
+                        type="button"
                         onClick={() => handleSearch(undefined, currentPage + 1)}
                         disabled={currentPage === pagination.pages || loading}
                         className="px-4 py-2.5 rounded-lg bg-gradient-to-r from-gray-100 to-gray-200 dark:from-gray-700 dark:to-gray-600 hover:from-gray-200 hover:to-gray-300 dark:hover:from-gray-600 dark:hover:to-gray-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all shadow-sm hover:shadow-md flex items-center gap-2 font-medium"
@@ -407,6 +409,7 @@ export default function Home() {
 
                       {/* Bouton Dernière page */}
                       <button
+                        type="button"
                         onClick={() =>
                           handleSearch(undefined, pagination.pages)
                         }
@@ -434,8 +437,8 @@ export default function Home() {
               Commencez votre recherche
             </h2>
             <p className="text-gray-600 dark:text-gray-400 max-w-md mx-auto">
-              Explorez des millions de vinyles, artistes et labels depuis la
-              base de données Discogs
+              Explorez des millions de vinyles et artistes depuis la base de
+              données Discogs
             </p>
           </div>
         )}

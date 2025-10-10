@@ -1,6 +1,6 @@
-import Link from "next/link";
 import { MusicalNoteIcon } from "@heroicons/react/24/outline";
-import type { FC, ComponentType } from "react";
+import Link from "next/link";
+import type { ComponentType } from "react";
 
 export interface EmptyStateProps {
   icon?: ComponentType<{ className?: string }>;
@@ -35,7 +35,7 @@ export default function EmptyState({
 
     if (onAction) {
       return (
-        <button onClick={onAction} className={buttonClasses}>
+        <button type="button" onClick={onAction} className={buttonClasses}>
           {actionLabel}
         </button>
       );

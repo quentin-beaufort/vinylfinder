@@ -1,8 +1,8 @@
 "use client";
 
-import { removeFavoriteAction } from "@/lib/actions";
-import { useTransition } from "react";
 import { TrashIcon } from "@heroicons/react/24/outline";
+import { useTransition } from "react";
+import { removeFavoriteAction } from "@/lib/actions";
 
 export function RemoveFavoriteButton({ discogsId }: { discogsId: string }) {
   const [isPending, startTransition] = useTransition();
@@ -18,6 +18,7 @@ export function RemoveFavoriteButton({ discogsId }: { discogsId: string }) {
 
   return (
     <button
+      type="button"
       onClick={handleRemove}
       disabled={isPending}
       className="absolute top-2 right-2 w-10 h-10 bg-red-600 hover:bg-red-700 disabled:bg-red-400 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg disabled:cursor-not-allowed"

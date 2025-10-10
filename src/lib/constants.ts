@@ -47,8 +47,8 @@ export const UI_LABELS = {
   SEARCH_BUTTON: "Rechercher",
   LOADING: "Chargement...",
   BACK_BUTTON: "← Retour",
-  ADD_TO_FAVORITES: "🤍 Ajouter aux favoris",
-  REMOVE_FROM_FAVORITES: "❤️ Retirer des favoris",
+  ADD_TO_FAVORITES: "Ajouter aux favoris",
+  REMOVE_FROM_FAVORITES: "Retirer des favoris",
   NO_FAVORITES: "Vous n'avez pas encore de favoris",
   START_SEARCHING: "Commencer la recherche",
 } as const;
@@ -65,21 +65,8 @@ export const SEARCH_TYPE_LABELS = {
   [SEARCH_TYPES.LABEL]: "Labels",
 } as const;
 
-export const INFO_ICONS = {
-  YEAR: "📅",
-  GENRE: "🎸",
-  COUNTRY: "🌍",
-  FORMAT: "💿",
-  LABEL: "🏷️",
-  DURATION: "⏱️",
-  SEARCH: "🔍",
-  FAVORITE: "❤️",
-  MUSIC: "🎵",
-} as const;
-
 export const IMAGE_CONFIG = {
   ALLOWED_DOMAINS: ["i.discogs.com", "img.discogs.com"],
-  FALLBACK_ICON: "🎵",
   SIZES: {
     THUMBNAIL: "(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw",
     DETAIL: "(max-width: 768px) 100vw, 400px",

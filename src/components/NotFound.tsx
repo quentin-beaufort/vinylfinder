@@ -1,10 +1,10 @@
-import Link from "next/link";
 import {
-  ExclamationTriangleIcon,
-  MagnifyingGlassIcon,
-  HomeIcon,
   ArrowLeftIcon,
+  ExclamationTriangleIcon,
+  HomeIcon,
+  MagnifyingGlassIcon,
 } from "@heroicons/react/24/outline";
+import Link from "next/link";
 
 interface NotFoundProps {
   title?: string;
@@ -62,6 +62,7 @@ export default function NotFound({
         <div className="flex flex-wrap gap-4 justify-center">
           {showBackButton && (
             <button
+              type="button"
               onClick={() => window.history.back()}
               className="inline-flex items-center gap-2 px-6 py-3 bg-white dark:bg-gray-800 text-gray-700 dark:text-gray-300 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-700 transition-all font-medium shadow-md hover:shadow-lg border border-gray-200 dark:border-gray-700"
             >

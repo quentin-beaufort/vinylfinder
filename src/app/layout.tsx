@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { auth } from "@/lib/auth";
 import { Providers } from "@/components/Providers";
+import { auth } from "@/lib/auth";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
     template: "%s | Vinyl Finder",
   },
   description:
-    "Recherchez, découvrez et sauvegardez vos vinyles favoris depuis la base de données Discogs. Des millions de vinyles, artistes et labels à explorer.",
+    "Recherchez, découvrez et sauvegardez vos vinyles favoris depuis la base de données Discogs. Des millions de vinyles et artistes à explorer.",
   keywords: [
     "vinyle",
     "vinyl",

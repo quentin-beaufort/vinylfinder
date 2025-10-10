@@ -1,13 +1,13 @@
 "use client";
 
-import Image from "next/image";
-import Link from "next/link";
 import {
-  MusicalNoteIcon,
   CalendarIcon,
   GlobeAltIcon,
+  MusicalNoteIcon,
   XMarkIcon,
 } from "@heroicons/react/24/outline";
+import Image from "next/image";
+import Link from "next/link";
 
 export interface VinylCardProps {
   id: string | number;
@@ -84,6 +84,7 @@ export default function VinylCard({
 
       {onRemove && (
         <button
+          type="button"
           onClick={onRemove}
           className="absolute top-2 right-2 w-10 h-10 bg-red-600 hover:bg-red-700 text-white rounded-full flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity shadow-lg z-10"
           title="Retirer des favoris"

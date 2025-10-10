@@ -1,9 +1,9 @@
 "use client";
 
-import { useTransition, useState } from "react";
-import { useRouter } from "next/navigation";
-import { HeartIcon as HeartIconSolid } from "@heroicons/react/24/solid";
 import { HeartIcon, LockClosedIcon } from "@heroicons/react/24/outline";
+import { HeartIcon as HeartIconSolid } from "@heroicons/react/24/solid";
+import { useRouter } from "next/navigation";
+import { useState, useTransition } from "react";
 import { toggleFavoriteAction } from "@/lib/actions";
 
 type FavoriteButtonProps = {
@@ -64,6 +64,7 @@ export function FavoriteButton({
   if (!isAuthenticated) {
     return (
       <button
+        type="button"
         onClick={handleToggle}
         className="w-full py-3 px-6 rounded-xl font-medium transition-all bg-gradient-to-r from-gray-600 to-gray-700 hover:from-gray-700 hover:to-gray-800 text-white shadow-lg hover:shadow-xl transform hover:scale-105 flex items-center justify-center gap-2"
       >
@@ -75,6 +76,7 @@ export function FavoriteButton({
 
   return (
     <button
+      type="button"
       onClick={handleToggle}
       disabled={isPending}
       className={`w-full py-3 px-6 rounded-xl font-medium transition-all shadow-lg hover:shadow-xl transform hover:scale-105 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none flex items-center justify-center gap-2 ${

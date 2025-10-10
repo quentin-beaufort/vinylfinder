@@ -1,6 +1,6 @@
 import type {
-  DiscogsSearchResponse,
   DiscogsReleaseDetails,
+  DiscogsSearchResponse,
 } from "@/types/discogs";
 
 const DISCOGS_API_URL = "https://api.discogs.com";
@@ -17,7 +17,7 @@ function getAuthHeaders(): Record<string, string> {
   };
 
   if (API_KEY && API_SECRET) {
-    headers["Authorization"] = `Discogs key=${API_KEY}, secret=${API_SECRET}`;
+    headers.Authorization = `Discogs key=${API_KEY}, secret=${API_SECRET}`;
   }
 
   return headers;
